@@ -1,3 +1,4 @@
+import { isComingSoon } from './earlyStart.mjs';
 import React, { useEffect, useState } from 'react';
 import WindowsIcon from './assets/icons/windows.svg';
 import XboxIcon from './assets/icons/xbox.svg';
@@ -143,11 +144,10 @@ const App = () => {
                 const [endHour, endMinute] = session.til.split(":");
                 endTime.setHours(endHour, endMinute, 0, 0);
 
-                const inFive = new Date(currentTime.getTime() + 5 * 60 * 1000);
 
                 if (currentTime >= startTime && currentTime <= endTime) {
                     currentSession = session;
-                } else if (inFive >= startTime && currentTime < startTime) {
+                } else if (isComingSoon(currentTime, startTime, tenant?.earlyStartMinutes)) {
                     comingSession = session;
                     upcomingSessions.push(session);
                 } else if (currentTime < startTime) {
